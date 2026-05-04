@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <style>
+        .error {
+            color: red;
+        }
+        </style>
+</head>
+<body>
+<form th:attr="action=${keyboardPart.id == null? '/keyboard-part/add' : '/keyboard-part/update/' + keyboardPart.id}" th:object="${keyboardPart}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <div class="form-group">
+        <label for="">PartName</label>
+        <input th:field="*{partName}" type="text" class="form-control">
+        <p class="error" th:if="${#fields.hasErrors('partName')}" th:errors="*{partName}"></p>
+    </div>
+    <div class="form-group">
+        <label for="">Manufacturer</label>
+        <input th:field="*{manufacturer}" type="text" class="form-control">
+        <p class="error" th:if="${#fields.hasErrors('manufacturer')}" th:errors="*{manufacturer}"></p>
+    </div>
+    <div class="form-group">
+        <label for="">Price</label>
+        <input th:field="*{price}" type="text" class="form-control">
+        <p class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+    </div>
+    <div class="form-group">
+        <label for="">ReleaseDate</label>
+        <input th:field="*{releaseDate}" type="date" class="form-control">
+        <p class="error" th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}"></p>
+    </div>
+    <div class="form-group">
+        <label for="">PartImage</label>
+        <input th:field="*{partImage}" type="text" class="form-control">
+        <p class="error" th:if="${#fields.hasErrors('partImage')}" th:errors="*{partImage}"></p>
+    </div>
+    <div class="form-group">
+        <label for="">Category</label>
+        <select class="form-control" name="" id="">
+            <option value="">Chọn danh mục</option>
+            <option th:each="c : ${componentCategories}" th:value="${c.id}" th:text="${c.name}"></option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="">InStock</label>
+        <select th:field="*{inStock}" class="form-control" name="" id="">
+            <option th:value="true">Còn hàng</option>
+            <option th:value="false">Hết hàng</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
